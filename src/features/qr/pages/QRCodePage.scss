@@ -1,0 +1,276 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.qr-page {
+  min-height: 100vh;
+  padding-bottom: 4rem;
+}
+
+.qr-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// Main QR Card
+.qr-main-card {
+  padding: 3rem;
+  background: linear-gradient(135deg, #654321, #3D2817);
+  border: 4px solid #8B4500;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  
+  @include mobile {
+    padding: 2rem;
+  }
+  
+  .qr-display {
+    @include flex-center;
+    @include flex-column;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .qr-frame {
+    position: relative;
+    @include flex-center;
+    padding: 2rem;
+    background: linear-gradient(to bottom, $white, #F0F0F0);
+    border: 6px solid $orange;
+    box-shadow: 
+      0 0 0 3px #2A1810,
+      0 8px 0 #2A1810,
+      0 12px 30px rgba(255, 140, 0, 0.5);
+    
+    .qr-glow {
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(circle, rgba(255, 140, 0, 0.3) 0%, transparent 70%);
+      animation: pulse 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    .qr-image {
+      display: block;
+      width: 280px !important;
+      height: 280px !important;
+      position: relative;
+      z-index: 1;
+      
+      @include mobile {
+        width: 220px !important;
+        height: 220px !important;
+      }
+    }
+    
+    .qr-placeholder {
+      @include flex-center;
+      @include flex-column;
+      gap: 1rem;
+      width: 280px;
+      height: 280px;
+      color: #999;
+      
+      @include mobile {
+        width: 220px;
+        height: 220px;
+      }
+      
+      svg {
+        opacity: 0.5;
+      }
+    }
+  }
+  
+  .qr-id-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(to bottom, $cyan, #0099A3);
+    border: 4px solid #006B6E;
+    color: $white;
+    box-shadow: 
+      inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+      inset 2px 2px 0 rgba(100, 255, 255, 0.3),
+      0 4px 0 #003D3F;
+    
+    svg {
+      flex-shrink: 0;
+    }
+    
+    span {
+      font-size: 1.25rem;
+      text-shadow: 2px 2px 0 #000;
+    }
+  }
+  
+  .qr-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// User Info Section
+.qr-info-section {
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(101, 67, 33, 0.5), rgba(61, 40, 23, 0.5));
+  border: 3px solid #8B4500;
+  
+  .section-title {
+    font-size: 1.5rem;
+    color: $orange;
+    text-shadow: 2px 2px 0 #000;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .info-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 3px solid #2A1810;
+    transition: all $transition-base;
+    
+    &:hover {
+      background: rgba(0, 0, 0, 0.4);
+      transform: translateY(-2px);
+    }
+    
+    .info-icon {
+      @include flex-center;
+      min-width: 50px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(to bottom, $cyan, #0099A3);
+      border: 3px solid #006B6E;
+      color: $white;
+      box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+    }
+    
+    .info-content {
+      @include flex-column;
+      gap: 0.25rem;
+      flex: 1;
+      min-width: 0;
+      
+      .info-label {
+        font-size: 0.75rem;
+        color: $cyan;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      
+      .info-value {
+        font-size: 1rem;
+        color: $white;
+        font-weight: 600;
+        word-break: break-word;
+      }
+    }
+  }
+}
+
+// Instructions Section
+.qr-instructions {
+  padding: 3rem;
+  
+  @include mobile {
+    padding: 2rem;
+  }
+  
+  h3 {
+    font-size: 1.5rem;
+    color: $orange;
+    text-shadow: 2px 2px 0 #000;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .instructions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+  
+  .instruction-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    border: 3px solid #8B4500;
+    border-left: 6px solid $cyan;
+    transition: all $transition-base;
+    
+    &:hover {
+      background: rgba(0, 0, 0, 0.3);
+      border-left-width: 10px;
+    }
+    
+    .instruction-number {
+      min-width: 50px;
+      height: 50px;
+      @include flex-center;
+      background: linear-gradient(to bottom, $orange, #CC7000);
+      border: 3px solid #8B4500;
+      font-size: 1.5rem;
+      font-weight: bold;
+      font-family: $font-pixel;
+      color: $white;
+      box-shadow: 
+        inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+        inset 2px 2px 0 rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+    
+    .instruction-content {
+      flex: 1;
+      
+      h4 {
+        color: $cyan;
+        font-size: 1.125rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+      
+      p {
+        color: #E0E0E0;
+        line-height: 1.6;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// Responsive
+@include mobile {
+  .qr-content {
+    gap: 2rem;
+  }
+  
+  .qr-info-section .info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .qr-instructions .instructions-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

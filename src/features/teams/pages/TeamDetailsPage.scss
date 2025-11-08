@@ -1,0 +1,574 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.team-details-page {
+  min-height: 100vh;
+  padding-bottom: 4rem;
+}
+
+// Stats Overview
+.stats-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #654321, #3D2817);
+    border: 4px solid #8B4500;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: all $transition-base;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    .stat-icon {
+      @include flex-center;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(to bottom, $orange, #CC7000);
+      border: 3px solid #8B4500;
+      color: $white;
+      box-shadow: 
+        inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+        inset 2px 2px 0 rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+    
+    .stat-content {
+      @include flex-column;
+      gap: 0.25rem;
+      flex: 1;
+    }
+    
+    .stat-value {
+      font-family: $font-pixel;
+      font-size: 1.75rem;
+      color: $orange;
+      text-shadow: 2px 2px 0 #000;
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: $cyan;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+  }
+}
+
+// Progress Section
+.progress-section {
+  padding: 2rem;
+  margin-bottom: 3rem;
+  
+  h3 {
+    font-size: 1.5rem;
+    color: $orange;
+    text-shadow: 2px 2px 0 #000;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  
+  .progress-bar-container {
+    margin-bottom: 2rem;
+  }
+  
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    color: #E0E0E0;
+    font-size: 0.875rem;
+  }
+  
+  .progress-bar {
+    width: 100%;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 3px solid #2A1810;
+    position: relative;
+    overflow: hidden;
+    
+    .progress-fill {
+      height: 100%;
+      transition: width $transition-base;
+      position: relative;
+      
+      &.success {
+        background: linear-gradient(to right, $emerald, #66BB6A);
+      }
+      
+      &.warning {
+        background: linear-gradient(to right, $gold, #FFD700);
+      }
+      
+      &.info {
+        background: linear-gradient(to right, $cyan, #40E0D0);
+      }
+      
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.1) 0px,
+          rgba(255, 255, 255, 0.1) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      }
+    }
+  }
+  
+  .status-badges {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    
+    .status-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      
+      .status-label {
+        color: #E0E0E0;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// Games Section
+.games-section {
+  .section-title {
+    font-size: 2rem;
+    color: $orange;
+    text-shadow: 3px 3px 0 #000;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .games-grid {
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+}
+
+// Game Result Cards
+.game-result-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #654321, #3D2817);
+  border: 4px solid #8B4500;
+  overflow: hidden;
+  transition: all $transition-base;
+  
+  // Status-based border color
+  &.passed {
+    border-color: $emerald;
+    &::before {
+      background: $emerald;
+    }
+  }
+  
+  &.failed {
+    border-color: #FF4444;
+    &::before {
+      background: #FF4444;
+    }
+  }
+  
+  &.pending {
+    border-color: $gold;
+    &::before {
+      background: $gold;
+    }
+  }
+  
+  // Decorative top border
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+      0 12px 0 #2A1810,
+      0 15px 40px rgba(255, 140, 0, 0.3);
+  }
+  
+  .game-result-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #8B4500;
+    
+    .game-icon {
+      font-size: 3rem;
+      filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.5));
+    }
+    
+    .game-name {
+      font-size: 1.25rem;
+      color: $orange;
+      text-shadow: 2px 2px 0 #000;
+      margin: 0;
+    }
+  }
+  
+  .game-description {
+    color: #E0E0E0;
+    text-align: center;
+    line-height: 1.6;
+    margin: 0;
+  }
+  
+  .game-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #2A1810;
+    
+    .stat-item {
+      @include flex-center;
+      @include flex-column;
+      gap: 0.5rem;
+      flex: 1;
+      
+      .stat-label {
+        font-size: 0.75rem;
+        color: $cyan;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      
+      .stat-value {
+        font-family: $font-pixel;
+        font-size: 1.25rem;
+        color: $white;
+        text-shadow: 2px 2px 0 #000;
+      }
+    }
+  }
+  
+  .score-display {
+    @include flex-center;
+    @include flex-column;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.4);
+    border: 3px solid #2A1810;
+    
+    .score-label {
+      font-size: 0.875rem;
+      color: $cyan;
+      text-transform: uppercase;
+    }
+    
+    .score-value {
+      font-size: 2rem;
+      color: $orange;
+      text-shadow: 2px 2px 0 #000;
+    }
+  }
+  
+  .progress-bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+    .progress-bar {
+      flex: 1;
+      height: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid #2A1810;
+      position: relative;
+      overflow: hidden;
+      
+      .progress-fill {
+        height: 100%;
+        transition: width $transition-base;
+        
+        &.success {
+          background: linear-gradient(to right, $emerald, #66BB6A);
+        }
+        
+        &.error {
+          background: linear-gradient(to right, #FF4444, #CC0000);
+        }
+      }
+    }
+    
+    .progress-percentage {
+      font-family: $font-pixel;
+      font-size: 0.875rem;
+      color: $white;
+      min-width: 45px;
+      text-align: right;
+    }
+  }
+  
+  .played-date {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #999;
+    font-size: 0.875rem;
+    justify-content: center;
+    
+    svg {
+      flex-shrink: 0;
+    }
+  }
+  
+  .pending-message {
+    @include flex-center;
+    @include flex-column;
+    gap: 1rem;
+    padding: 2rem;
+    color: #999;
+    text-align: center;
+    
+    svg {
+      opacity: 0.5;
+    }
+    
+    p {
+      margin: 0;
+      font-style: italic;
+    }
+  }
+}
+
+// Result Modal
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  @include flex-center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.result-modal {
+  position: relative;
+  max-width: 600px;
+  width: 90%;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #654321, #3D2817);
+  border: 5px solid;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  animation: slideUp 0.3s ease-out;
+  
+  &.success {
+    border-color: $emerald;
+  }
+  
+  &.warning {
+    border-color: $gold;
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #2A1810;
+    color: $white;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: all $transition-fast;
+    @include flex-center;
+    
+    &:hover {
+      background: rgba(0, 0, 0, 0.8);
+      transform: scale(1.1);
+    }
+  }
+  
+  .modal-icon {
+    font-size: 5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.5));
+  }
+  
+  .modal-title {
+    font-size: 2rem;
+    color: $orange;
+    text-shadow: 3px 3px 0 #000;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .modal-message {
+    color: #E0E0E0;
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 1.125rem;
+  }
+  
+  .modal-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+    
+    .modal-stat {
+      @include flex-center;
+      @include flex-column;
+      gap: 0.5rem;
+      padding: 1.5rem 1rem;
+      background: rgba(0, 0, 0, 0.3);
+      border: 3px solid #2A1810;
+      
+      .stat-label {
+        font-size: 0.75rem;
+        color: $cyan;
+        text-transform: uppercase;
+        text-align: center;
+      }
+      
+      .stat-value {
+        font-family: $font-pixel;
+        font-size: 1.5rem;
+        color: $orange;
+        text-shadow: 2px 2px 0 #000;
+      }
+    }
+  }
+  
+  .modal-congrats,
+  .modal-encourage {
+    text-align: center;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 3px solid;
+    
+    p {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+  }
+  
+  .modal-congrats {
+    background: rgba(76, 175, 80, 0.2);
+    border-color: $emerald;
+    color: $emerald;
+  }
+  
+  .modal-encourage {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: $gold;
+    color: $gold;
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+@include mobile {
+  .stats-overview {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    
+    .stat-card {
+      padding: 1.5rem;
+      
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+      
+      .stat-value {
+        font-size: 1.5rem;
+      }
+    }
+  }
+  
+  .progress-section {
+    padding: 1.5rem;
+    
+    .status-badges {
+      flex-direction: column;
+      gap: 1rem;
+      
+      .status-badge-item {
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+  }
+  
+  .game-result-card {
+    padding: 1.5rem;
+    
+    .game-result-header .game-icon {
+      font-size: 2.5rem;
+    }
+    
+    .game-stats {
+      flex-direction: column;
+    }
+  }
+  
+  .result-modal {
+    padding: 2rem 1.5rem;
+    
+    .modal-icon {
+      font-size: 4rem;
+    }
+    
+    .modal-title {
+      font-size: 1.5rem;
+    }
+    
+    .modal-stats {
+      grid-template-columns: 1fr;
+    }
+  }
+}

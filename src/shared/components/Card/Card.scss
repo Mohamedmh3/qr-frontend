@@ -1,0 +1,23 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.mc-card {
+  @include minecraft-card;
+  transition: transform $transition-fast;
+  
+  &--hoverable {
+    cursor: pointer;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        inset (-$border-width) (-$border-width) 0 rgba(0, 0, 0, 0.3),
+        inset $border-width $border-width 0 rgba(255, 255, 255, 0.3),
+        0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}

@@ -1,0 +1,437 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.home-page {
+  min-height: 100vh;
+  padding-bottom: 4rem;
+}
+
+// Hero Section
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  @include flex-center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  
+  .minecraft-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(2px 2px at 20% 30%, $cyan 1px, transparent 1px),
+      radial-gradient(2px 2px at 60% 70%, $orange 1px, transparent 1px),
+      radial-gradient(2px 2px at 50% 50%, $blue-royal 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: particleFloat 20s linear infinite;
+  }
+}
+
+@keyframes particleFloat {
+  from { background-position: 0 0; }
+  to { background-position: 0 100px; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 900px;
+  padding: 2rem;
+}
+
+.hero-logo-container {
+  position: relative;
+  margin-bottom: 2rem;
+  
+  .hero-logo {
+    width: 200px;
+    height: auto;
+    filter: drop-shadow(0 0 30px rgba(255, 140, 0, 0.6));
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .logo-glow {
+    position: absolute;
+    inset: -20px;
+    background: radial-gradient(circle, rgba(255, 140, 0, 0.3) 0%, transparent 70%);
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: $orange;
+  text-shadow: 
+    4px 4px 0 #000,
+    -2px -2px 0 $cyan;
+  margin-bottom: 1rem;
+  
+  .title-icon {
+    display: inline-block;
+    animation: bounce 1s infinite;
+  }
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: $cyan;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 1rem;
+}
+
+.hero-description {
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  color: $white;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.8;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  
+  .hero-btn {
+    padding: 1rem 2rem !important;
+    font-size: 0.875rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    
+    .btn-icon {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  @include flex-center;
+  @include flex-column;
+  gap: 0.5rem;
+  color: $cyan;
+  font-size: 0.875rem;
+  animation: bounce 2s infinite;
+  
+  .mouse-icon {
+    width: 24px;
+    height: 36px;
+    border: 2px solid $cyan;
+    border-radius: 12px;
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 8px;
+      background: $cyan;
+      border-radius: 2px;
+      animation: scroll 2s infinite;
+    }
+  }
+}
+
+@keyframes scroll {
+  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(12px); }
+}
+
+// Event Overview Section
+.event-overview {
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  
+  .section-title {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: $orange;
+    text-shadow: 3px 3px 0 #000;
+    
+    .title-decoration {
+      color: $cyan;
+      margin: 0 1rem;
+    }
+  }
+  
+  .overview-grid {
+    gap: 2rem;
+  }
+  
+  .overview-card {
+    @include flex-center;
+    @include flex-column;
+    padding: 2rem;
+    background: linear-gradient(135deg, #654321, #3D2817);
+    border: 4px solid #8B4500;
+    text-align: center;
+    transition: all $transition-base;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    
+    &:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 
+        0 12px 0 #2A1810,
+        0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+    
+    .card-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.5));
+    }
+    
+    h3 {
+      color: $cyan;
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    
+    p {
+      color: #E0E0E0;
+      line-height: 1.6;
+      margin: 0;
+    }
+  }
+}
+
+// How It Works Section
+.how-it-works {
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: $orange;
+    text-shadow: 3px 3px 0 #000;
+    margin-bottom: 3rem;
+  }
+  
+  .steps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(139, 115, 85, 0.3);
+    border: 3px solid #3D2817;
+    position: relative;
+    
+    @include mobile {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    &-number {
+      min-width: 60px;
+      width: 60px;
+      height: 60px;
+      @include flex-center;
+      background: linear-gradient(to bottom, $orange, #CC7000);
+      border: 4px solid #8B4500;
+      font-size: 2rem;
+      font-weight: bold;
+      font-family: $font-pixel;
+      color: $white;
+      box-shadow: 
+        inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+        inset 2px 2px 0 rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+    
+    &-content {
+      flex: 1;
+      
+      h3 {
+        color: $cyan;
+        font-size: 1.125rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+      
+      p {
+        color: #E0E0E0;
+        line-height: 1.6;
+        margin: 0;
+      }
+    }
+    
+    &-arrow {
+      font-size: 2rem;
+      color: $cyan;
+      font-weight: bold;
+      
+      @include mobile {
+        display: none;
+      }
+    }
+  }
+}
+
+// Rules Section
+.rules-section {
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: $orange;
+    text-shadow: 3px 3px 0 #000;
+    margin-bottom: 3rem;
+  }
+  
+  .rules-grid {
+    gap: 2rem;
+  }
+  
+  .rule-card {
+    @include flex-center;
+    @include flex-column;
+    padding: 2rem;
+    background: linear-gradient(135deg, #654321, #3D2817);
+    border: 4px solid #8B4500;
+    text-align: center;
+    transition: all $transition-base;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(255, 140, 0, 0.3);
+    }
+    
+    .rule-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.5));
+    }
+    
+    h3 {
+      color: $orange;
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    
+    p {
+      color: #E0E0E0;
+      line-height: 1.6;
+      margin: 0;
+    }
+  }
+}
+
+// CTA Section
+.cta-section {
+  .cta-container {
+    @include flex-center;
+    @include flex-column;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, 
+      rgba(255, 140, 0, 0.2) 0%, 
+      rgba(0, 206, 209, 0.2) 100%
+    );
+    border: 5px solid $orange;
+    box-shadow: 
+      0 0 30px rgba(255, 140, 0, 0.5),
+      inset 0 0 50px rgba(0, 0, 0, 0.3);
+  }
+  
+  .cta-title {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: $orange;
+    margin-bottom: 1rem;
+  }
+  
+  .cta-description {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: #E0E0E0;
+    margin-bottom: 2rem;
+  }
+  
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    
+    .cta-btn {
+      padding: 1.25rem 2.5rem !important;
+      font-size: 0.875rem !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.75rem !important;
+    }
+  }
+}
+
+// Responsive
+@include mobile {
+  .hero-section {
+    min-height: 90vh;
+  }
+  
+  .hero-logo-container .hero-logo {
+    width: 150px;
+  }
+  
+  .hero-cta {
+    flex-direction: column;
+    width: 100%;
+    
+    .hero-btn {
+      width: 100%;
+      justify-content: center !important;
+    }
+  }
+  
+  .event-overview .overview-grid {
+    gap: 1rem;
+  }
+  
+  .how-it-works .steps-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .rules-section .rules-grid {
+    gap: 1rem;
+  }
+  
+  .cta-section {
+    .cta-container {
+      padding: 2rem 1rem;
+    }
+    
+    .cta-buttons {
+      flex-direction: column;
+      width: 100%;
+      
+      .cta-btn {
+        width: 100%;
+        justify-content: center !important;
+      }
+    }
+  }
+}

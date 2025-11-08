@@ -1,0 +1,87 @@
+@use 'sass:color';
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.mc-header {
+  @include pixel-border($stone);
+  background: linear-gradient(180deg, $orange 0%, color.adjust($orange, $lightness: -10%) 100%);
+  padding: $spacing-sm 0;
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  
+  &__content {
+    @include flex-between;
+    gap: $spacing-md;
+  }
+  
+  &__logo {
+    @include flex-center;
+    gap: $spacing-sm;
+    cursor: pointer;
+    transition: transform $transition-fast;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+  
+  &__logo-img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border: 3px solid $white;
+    background: $white;
+    padding: 2px;
+    
+    @include mobile {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  
+  &__logo-text {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+    
+    @include mobile {
+      display: none;
+    }
+  }
+  
+  &__user {
+    @include flex-center;
+    gap: $spacing-md;
+    
+    @include mobile {
+      gap: $spacing-sm;
+    }
+  }
+  
+  &__username {
+    font-weight: 600;
+    color: $white;
+    font-size: $font-size-base;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+    
+    @include mobile {
+      display: none;
+    }
+  }
+  
+  &__logout {
+    @include flex-center;
+    gap: $spacing-xs;
+    
+    &-text {
+      @include mobile {
+        display: none;
+      }
+    }
+  }
+}

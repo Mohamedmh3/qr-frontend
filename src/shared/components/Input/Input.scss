@@ -1,0 +1,46 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.mc-input-group {
+  margin-bottom: $spacing-md;
+  
+  &__label {
+    display: block;
+    margin-bottom: $spacing-xs;
+    font-weight: 600;
+    color: $text-primary;
+    text-transform: uppercase;
+    font-size: $font-size-sm;
+    letter-spacing: 0.5px;
+  }
+  
+  &__error {
+    display: block;
+    margin-top: $spacing-xs;
+    color: $error;
+    font-size: $font-size-sm;
+    font-weight: 600;
+  }
+  
+  &__helper {
+    display: block;
+    margin-top: $spacing-xs;
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+}
+
+.mc-input {
+  @include minecraft-input;
+  
+  &--error {
+    border-color: $error;
+    
+    &:focus {
+      border-color: $error;
+      box-shadow: 
+        inset -3px -3px 0 rgba(220, 20, 60, 0.3),
+        inset 3px 3px 0 rgba(220, 20, 60, 0.3);
+    }
+  }
+}

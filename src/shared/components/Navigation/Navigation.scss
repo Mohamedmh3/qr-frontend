@@ -1,0 +1,564 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.minecraft-nav {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: linear-gradient(to bottom, #654321, #3D2817);
+  border-bottom: 6px solid #8B4500;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  
+  &__content {
+    @include flex-between;
+    height: 80px;
+    gap: 2rem;
+  }
+  
+  &__logo {
+    @include flex-center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: transform $transition-base;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+    
+    &-img {
+      height: 60px;
+      width: auto;
+      filter: drop-shadow(0 0 15px rgba(255, 140, 0, 0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    &-text {
+      font-size: 1.25rem;
+      color: $orange;
+      text-shadow: 3px 3px 0 #000;
+      
+      @include mobile {
+        display: none;
+      }
+    }
+  }
+  
+  &__links {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+    justify-content: center;
+  }
+  
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(to bottom, #8B8B8B, #5A5A5A);
+    border: 3px solid #3A3A3A;
+    color: $white;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    transition: all $transition-base;
+    box-shadow: 
+      inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+      inset 2px 2px 0 rgba(255, 255, 255, 0.3);
+    
+    &:hover {
+      background: linear-gradient(to bottom, $cyan, #0099A3);
+      border-color: #006B6E;
+      transform: translateY(-2px);
+      box-shadow: 
+        inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+        inset 2px 2px 0 rgba(255, 255, 255, 0.3),
+        0 4px 8px rgba(0, 206, 209, 0.4);
+    }
+    
+    &.active {
+      background: linear-gradient(to bottom, $orange, #CC7000);
+      border-color: #8B4500;
+      box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.5),
+        0 0 10px rgba(255, 140, 0, 0.5);
+    }
+  }
+  
+  &__profile {
+    position: relative;
+  }
+}
+
+// Profile Button
+.profile-btn {
+  @include flex-center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(to bottom, #00CED1, #0099A3);
+  border: 3px solid #006B6E;
+  color: $white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all $transition-base;
+  box-shadow: 
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.3);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+      inset 2px 2px 0 rgba(255, 255, 255, 0.3),
+      0 4px 8px rgba(0, 206, 209, 0.4);
+  }
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  @include flex-center;
+  background: linear-gradient(to bottom, $orange, #CC7000);
+  border: 2px solid #8B4500;
+  
+  &.large {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.profile-username {
+  font-size: 0.875rem;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Auth Buttons (when not authenticated)
+.auth-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.auth-btn {
+  @include flex-center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 3px solid;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all $transition-base;
+  box-shadow: 
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.3);
+  
+  &.login-btn {
+    background: linear-gradient(to bottom, #00CED1, #0099A3);
+    border-color: #006B6E;
+    color: $white;
+    
+    &:hover {
+      background: linear-gradient(to bottom, #00FFFF, #00CED1);
+      transform: translateY(-2px);
+      box-shadow: 
+        inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+        inset 2px 2px 0 rgba(255, 255, 255, 0.3),
+        0 4px 8px rgba(0, 206, 209, 0.5);
+    }
+  }
+  
+  &.signup-btn {
+    background: linear-gradient(to bottom, $orange, #CC7000);
+    border-color: #8B4500;
+    color: $white;
+    
+    &:hover {
+      background: linear-gradient(to bottom, #FFB84D, $orange);
+      transform: translateY(-2px);
+      box-shadow: 
+        inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+        inset 2px 2px 0 rgba(255, 255, 255, 0.3),
+        0 4px 8px rgba(255, 140, 0, 0.5);
+    }
+  }
+}
+
+// Profile Dropdown
+.profile-dropdown-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-dropdown - 1;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 1rem);
+  right: 0;
+  min-width: 280px;
+  background: linear-gradient(135deg, #654321, #3D2817);
+  border: 4px solid #8B4500;
+  box-shadow: 
+    0 0 0 2px #2A1810,
+    0 10px 30px rgba(0, 0, 0, 0.7);
+  z-index: $z-dropdown;
+  animation: slideInDown 0.3s ease-out;
+  
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 3px solid #8B4500;
+  }
+  
+  &__items {
+    padding: 0.5rem;
+  }
+  
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: transparent;
+    border: 2px solid transparent;
+    color: $white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all $transition-fast;
+    
+    &:hover {
+      background: rgba(255, 140, 0, 0.2);
+      border-color: $orange;
+    }
+    
+    &--danger {
+      color: $redstone;
+      
+      &:hover {
+        background: rgba(220, 20, 60, 0.2);
+        border-color: $redstone;
+      }
+    }
+  }
+  
+  &__divider {
+    height: 2px;
+    background: #8B4500;
+    margin: 0.5rem 0;
+  }
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+  
+  .profile-name {
+    font-weight: 700;
+    color: $orange;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .profile-email {
+    color: #999;
+    font-size: 0.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// Hamburger Button
+.hamburger-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(to bottom, $orange, #CC7000);
+  border: 3px solid #8B4500;
+  color: $white;
+  cursor: pointer;
+  transition: all $transition-base;
+  box-shadow: 
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.3);
+  
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+// Mobile Menu
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: $z-overlay;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 85%;
+  max-width: 400px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+  z-index: $z-modal;
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+  animation: slideInLeft 0.3s ease-out;
+  
+  // Minecraft texture overlay
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 4px,
+        rgba(255, 140, 0, 0.05) 4px,
+        rgba(255, 140, 0, 0.05) 8px
+      );
+    pointer-events: none;
+  }
+  
+  &__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    @include flex-center;
+    background: linear-gradient(to bottom, #FF4444, #CC0000);
+    border: 3px solid #880000;
+    color: $white;
+    cursor: pointer;
+    transition: all $transition-fast;
+    z-index: 10;
+    
+    &:hover {
+      transform: scale(1.1) rotate(90deg);
+    }
+  }
+  
+  &__logo {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-top: 1rem;
+    
+    img {
+      width: 120px;
+      height: auto;
+      filter: drop-shadow(0 0 20px rgba(255, 140, 0, 0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+  }
+  
+  &__nav {
+    @include flex-column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(to bottom, #654321, #3D2817);
+    border: 3px solid #8B4500;
+    color: $white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all $transition-base;
+    box-shadow: 
+      0 4px 0 #2A1810,
+      0 6px 15px rgba(0, 0, 0, 0.3);
+    
+    .nav-icon {
+      font-size: 1.5rem;
+      min-width: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .nav-label {
+      font-size: 0.75rem;
+    }
+    
+    &:hover,
+    &.active {
+      background: linear-gradient(to bottom, $orange, #CC7000);
+      transform: translateX(10px);
+      box-shadow: 
+        0 6px 0 #8B4500,
+        0 8px 20px rgba(255, 140, 0, 0.4);
+    }
+  }
+  
+  &__user {
+    margin-top: auto;
+    padding-top: 2rem;
+    border-top: 3px solid #8B4500;
+  }
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid #3D2817;
+  margin-bottom: 1rem;
+  
+  .user-avatar {
+    width: 50px;
+    height: 50px;
+    @include flex-center;
+    background: linear-gradient(to bottom, $cyan, #0099A3);
+    border: 3px solid #006B6E;
+    flex-shrink: 0;
+  }
+  
+  .user-details {
+    flex: 1;
+    min-width: 0;
+    
+    .user-name {
+      color: $orange;
+      font-weight: bold;
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .user-email {
+      color: #999;
+      font-size: 0.75rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(to bottom, #FF4444, #CC0000);
+  border: 3px solid #880000;
+  color: $white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all $transition-base;
+  box-shadow: 
+    0 4px 0 #440000,
+    0 6px 15px rgba(255, 0, 0, 0.3);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 6px 0 #440000,
+      0 8px 20px rgba(255, 0, 0, 0.5);
+  }
+}
+
+// Mobile Auth Buttons (when not authenticated)
+.mobile-auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-auth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem;
+  border: 3px solid;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all $transition-base;
+  box-shadow: 
+    0 4px 0 rgba(0, 0, 0, 0.3),
+    0 6px 15px rgba(0, 0, 0, 0.2);
+  
+  &.login-btn {
+    background: linear-gradient(to bottom, #00CED1, #0099A3);
+    border-color: #006B6E;
+    color: $white;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 6px 0 #006B6E,
+        0 8px 20px rgba(0, 206, 209, 0.5);
+    }
+  }
+  
+  &.signup-btn {
+    background: linear-gradient(to bottom, $orange, #CC7000);
+    border-color: #8B4500;
+    color: $white;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 6px 0 #8B4500,
+        0 8px 20px rgba(255, 140, 0, 0.5);
+    }
+  }
+}
+
+// Animations
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

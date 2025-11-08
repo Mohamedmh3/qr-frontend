@@ -1,0 +1,50 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.minecraft-loader {
+  @include flex-center;
+  @include flex-column;
+  padding: 4rem 2rem;
+  
+  &__blocks {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  &__block {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #8B4500;
+    animation: blockBounce 1.4s infinite ease-in-out;
+    
+    &--1 {
+      background: linear-gradient(to bottom, $orange, #CC7000);
+      animation-delay: -0.32s;
+    }
+    
+    &--2 {
+      background: linear-gradient(to bottom, $cyan, #0099A3);
+      animation-delay: -0.16s;
+    }
+    
+    &--3 {
+      background: linear-gradient(to bottom, $blue-royal, #2E4E9E);
+    }
+  }
+  
+  &__text {
+    color: $orange;
+    font-size: 0.875rem;
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes blockBounce {
+  0%, 80%, 100% {
+    transform: scale(0.8) translateY(0);
+  }
+  40% {
+    transform: scale(1) translateY(-20px);
+  }
+}
