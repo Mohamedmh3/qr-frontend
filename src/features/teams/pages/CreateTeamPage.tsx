@@ -26,8 +26,11 @@ const CreateTeamPage: React.FC = () => {
       await teamService.createTeam(teamName.trim());
       toast.success(`Team "${teamName}" created successfully!`);
       navigate('/teams');
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Failed to create team');
+    } catch (error: unknown) {
+      const message = error && typeof error === 'object' && 'response' in error
+        ? (error as { response?: { data?: { message?: string } } }).response?.data?.message
+        : undefined;
+      toast.error(message || 'Failed to create team');
     } finally {
       setIsSubmitting(false);
     }

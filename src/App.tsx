@@ -14,6 +14,7 @@ import TeamsListPage from '@features/teams/pages/TeamsListPage';
 import TeamDetailsPage from '@features/teams/pages/TeamDetailsPage';
 import CreateTeamPage from '@features/teams/pages/CreateTeamPage';
 import GamesListPage from '@features/games/pages/GamesListPage';
+import NotFoundPage from '@pages/NotFoundPage';
 // import AboutPage from '@features/about/pages/AboutPage';
 
 // Styles
@@ -49,6 +50,7 @@ const App: React.FC = () => {
 
           {/* Public Routes - Accessible to everyone */}
           <Route path="/" element={<HomePage />} />
+          <Route path="/home" element={<HomePage />} />
           <Route path="/games" element={<GamesListPage />} />
           {/* <Route path="/about" element={<AboutPage />} /> */}
 
@@ -102,8 +104,8 @@ const App: React.FC = () => {
             }
           />
 
-          {/* Catch all - redirect to home */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {/* Catch all - show 404 page */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
 

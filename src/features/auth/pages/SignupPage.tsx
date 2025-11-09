@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Formik, Form, Field } from 'formik';
+import { Formik, Form, Field, type FieldProps } from 'formik';
 import { Input, Button, Navigation } from '@shared/components';
 import { signupSchema } from '@shared/utils/validation';
 import { useRegister } from '@services/queries/useAuth';
@@ -57,7 +57,7 @@ const SignupPage: React.FC = () => {
             {({ errors, touched }) => (
               <Form className="auth-form">
                 <Field name="name">
-                  {({ field }: any) => (
+                  {({ field }: FieldProps) => (
                     <Input
                       {...field}
                       type="text"
@@ -69,7 +69,7 @@ const SignupPage: React.FC = () => {
                 </Field>
 
                 <Field name="email">
-                  {({ field }: any) => (
+                  {({ field }: FieldProps) => (
                     <Input
                       {...field}
                       type="email"
@@ -81,7 +81,7 @@ const SignupPage: React.FC = () => {
                 </Field>
 
                 <Field name="password">
-                  {({ field }: any) => (
+                  {({ field }: FieldProps) => (
                     <Input
                       {...field}
                       type="password"
@@ -95,7 +95,7 @@ const SignupPage: React.FC = () => {
                 </Field>
 
                 <Field name="password_confirm">
-                  {({ field }: any) => (
+                  {({ field }: FieldProps) => (
                     <Input
                       {...field}
                       type="password"

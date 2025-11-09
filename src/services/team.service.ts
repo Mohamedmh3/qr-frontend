@@ -10,7 +10,10 @@ export const teamService = {
 
   // Get single team with details
   getTeam: async (teamId: string): Promise<TeamWithResults> => {
-    const response = await apiClient.get<any>(`/teams/${teamId}/`);
+    interface TeamApiResponse extends Omit<TeamWithResults, 'results'> {
+      game_results?: TeamWithResults['results'];
+    }
+    const response = await apiClient.get<TeamApiResponse>(`/teams/${teamId}/`);
     // Map game_results from API to results for frontend
     const teamData = response.data;
     return {
