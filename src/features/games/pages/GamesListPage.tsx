@@ -1,38 +1,10 @@
 import React from 'react';
 import { Navigation, PageHeader, EmptyState, MinecraftLoader, Badge } from '@shared/components';
 import { useGames } from '@services/queries/useGames';
+import { getGameIcon } from '@utils/gameIcons';
 import type { Game } from '@shared/types';
 import './GamesListPage.scss';
 
-const getGameIcon = (gameName: string): string => {
-  const iconMap: Record<string, string> = {
-    'Basketball': '🏀',
-    'Soccer': '⚽',
-    'Football': '🏈',
-    'Chess': '♟️',
-    'Archery': '🎯',
-    'Racing': '🏎️',
-    'Swimming': '🏊',
-    'Puzzle': '🧩',
-    'Quiz': '🧠',
-    'Tennis': '🎾',
-    'Volleyball': '🏐',
-    'Baseball': '⚾',
-    'Golf': '⛳',
-    'Bowling': '🎳',
-    'Darts': '🎯',
-    'Pool': '🎱',
-  };
-  
-  // Try to match partial names
-  for (const [key, icon] of Object.entries(iconMap)) {
-    if (gameName.toLowerCase().includes(key.toLowerCase())) {
-      return icon;
-    }
-  }
-  
-  return '🎮'; // Default game icon
-};
 
 interface GameCardProps {
   game: Game;
@@ -53,7 +25,7 @@ const GameCard: React.FC<GameCardProps> = ({ game }) => {
       
       {/* Game Icon */}
       <div className="game-card__icon">
-        {getGameIcon(game.game_name)}
+        <img src={getGameIcon(game.game_id)} alt={game.game_name} />
       </div>
       
       {/* Game Name */}
