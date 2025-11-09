@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Sky background -->
+  <rect x="0" y="0" width="200" height="140" fill="#3b82f6"/>
+  <!-- Clouds -->
+  <ellipse cx="50" cy="30" rx="20" ry="12" fill="#fff" opacity="0.8"/>
+  <ellipse cx="150" cy="50" rx="25" ry="15" fill="#fff" opacity="0.8"/>
+  <!-- Ground blocks -->
+  <rect x="0" y="140" width="200" height="60" fill="#8B4513"/>
+  <rect x="0" y="140" width="40" height="20" fill="#654321"/>
+  <rect x="40" y="140" width="40" height="20" fill="#8B4513"/>
+  <rect x="80" y="140" width="40" height="20" fill="#654321"/>
+  <rect x="120" y="140" width="40" height="20" fill="#8B4513"/>
+  <rect x="160" y="140" width="40" height="20" fill="#654321"/>
+  <!-- Platform blocks -->
+  <rect x="100" y="100" width="20" height="20" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+  <rect x="120" y="100" width="20" height="20" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+  <!-- Character (Hamki - simplified Mario-like) -->
+  <g transform="translate(50, 100)">
+    <!-- Hat -->
+    <rect x="5" y="0" width="30" height="8" fill="#dc2626" rx="2"/>
+    <!-- Head -->
+    <rect x="8" y="8" width="24" height="20" fill="#fbbf24" rx="4"/>
+    <!-- Eyes -->
+    <circle cx="15" cy="16" r="2" fill="#1e293b"/>
+    <circle cx="25" cy="16" r="2" fill="#1e293b"/>
+    <!-- Body -->
+    <rect x="10" y="28" width="20" height="15" fill="#3b82f6" rx="2"/>
+    <!-- Arms -->
+    <rect x="4" y="30" width="6" height="12" fill="#fbbf24" rx="2"/>
+    <rect x="30" y="30" width="6" height="12" fill="#fbbf24" rx="2"/>
+  </g>
+  <!-- Question block -->
+  <g transform="translate(140, 70)">
+    <rect width="20" height="20" fill="#fbbf24" stroke="#d97706" stroke-width="2" rx="2"/>
+    <text x="10" y="15" text-anchor="middle" fill="#78716c" font-family="Arial" font-size="16" font-weight="bold">?</text>
+  </g>
+  <!-- Coin -->
+  <circle cx="160" cy="55" r="6" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+</svg>

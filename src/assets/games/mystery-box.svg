@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Box -->
+  <rect x="50" y="60" width="100" height="100" fill="#78716c" stroke="#57534e" stroke-width="4" rx="6"/>
+  <!-- Lock -->
+  <rect x="85" y="100" width="30" height="35" fill="#fbbf24" stroke="#d97706" stroke-width="2" rx="3"/>
+  <path d="M 90 100 L 90 85 Q 90 75, 100 75 Q 110 75, 110 85 L 110 100" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="100" cy="115" r="4" fill="#78716c"/>
+  <rect x="98" y="118" width="4" height="10" fill="#78716c"/>
+  <!-- Phone inside (visible through transparency) -->
+  <rect x="75" y="80" width="50" height="70" fill="#1e3a8a" opacity="0.3" rx="6"/>
+  <rect x="80" y="85" width="40" height="50" fill="#3b82f6" opacity="0.4" rx="2"/>
+  <!-- Question marks -->
+  <text x="35" y="50" fill="#dc2626" font-family="Arial" font-size="30" font-weight="bold">?</text>
+  <text x="150" y="50" fill="#dc2626" font-family="Arial" font-size="30" font-weight="bold">?</text>
+  <text x="35" y="175" fill="#dc2626" font-family="Arial" font-size="30" font-weight="bold">?</text>
+  <text x="150" y="175" fill="#dc2626" font-family="Arial" font-size="30" font-weight="bold">?</text>
+</svg>

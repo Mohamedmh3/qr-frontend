@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Game board -->
+  <rect x="30" y="40" width="140" height="120" fill="#1e40af" stroke="#1e3a8a" stroke-width="4" rx="8"/>
+  <!-- Score display -->
+  <rect x="50" y="25" width="100" height="25" fill="#fbbf24" stroke="#d97706" stroke-width="3" rx="4"/>
+  <text x="100" y="44" text-anchor="middle" fill="#78716c" font-family="Arial" font-size="18" font-weight="bold">VS</text>
+  <!-- Team 1 podium -->
+  <rect x="50" y="70" width="35" height="70" fill="#dc2626" stroke="#991b1b" stroke-width="2" rx="4"/>
+  <circle cx="67.5" cy="85" r="12" fill="#fbbf24"/>
+  <text x="67.5" y="120" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="bold">A</text>
+  <!-- Team 2 podium -->
+  <rect x="115" y="70" width="35" height="70" fill="#3b82f6" stroke="#1e40af" stroke-width="2" rx="4"/>
+  <circle cx="132.5" cy="85" r="12" fill="#fbbf24"/>
+  <text x="132.5" y="120" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="bold">B</text>
+  <!-- AI indicator -->
+  <circle cx="100" cy="160" r="20" fill="#10b981" stroke="#059669" stroke-width="2"/>
+  <text x="100" y="167" text-anchor="middle" fill="#fff" font-family="Arial" font-size="16" font-weight="bold">AI</text>
+  <!-- Sparkles -->
+  <path d="M 40 30 L 42 35 L 47 37 L 42 39 L 40 44 L 38 39 L 33 37 L 38 35 Z" fill="#fbbf24"/>
+  <path d="M 155 30 L 157 35 L 162 37 L 157 39 L 155 44 L 153 39 L 148 37 L 153 35 Z" fill="#fbbf24"/>
+</svg>

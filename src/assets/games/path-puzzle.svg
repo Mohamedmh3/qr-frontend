@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Maze path -->
+  <rect x="20" y="20" width="160" height="160" fill="#1e293b" stroke="#475569" stroke-width="3" rx="8"/>
+  <!-- Binary code -->
+  <text x="40" y="50" fill="#10b981" font-family="monospace" font-size="20" font-weight="bold">101</text>
+  <!-- Path lines -->
+  <path d="M 30 80 L 80 80 L 80 120 L 140 120 L 140 160" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
+  <!-- Dice -->
+  <rect x="130" y="140" width="40" height="40" fill="#f8fafc" stroke="#64748b" stroke-width="2" rx="4"/>
+  <circle cx="140" cy="150" r="3" fill="#1e293b"/>
+  <circle cx="150" cy="160" r="3" fill="#1e293b"/>
+  <circle cx="160" cy="170" r="3" fill="#1e293b"/>
+  <!-- Nodes -->
+  <circle cx="80" cy="80" r="8" fill="#fbbf24"/>
+  <circle cx="80" cy="120" r="8" fill="#fbbf24"/>
+  <circle cx="140" cy="120" r="8" fill="#fbbf24"/>
+  <!-- Start/End markers -->
+  <circle cx="30" cy="80" r="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+  <circle cx="140" cy="160" r="10" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Puzzle frame -->
+  <rect x="40" y="30" width="120" height="140" fill="#94a3b8" stroke="#475569" stroke-width="4" rx="6"/>
+  <!-- Large center block (2x2) -->
+  <rect x="75" y="45" width="50" height="50" fill="#dc2626" stroke="#991b1b" stroke-width="2" rx="4"/>
+  <!-- Vertical blocks (1x2) -->
+  <rect x="50" y="45" width="20" height="45" fill="#3b82f6" stroke="#1e40af" stroke-width="2" rx="3"/>
+  <rect x="130" y="45" width="20" height="45" fill="#3b82f6" stroke="#1e40af" stroke-width="2" rx="3"/>
+  <!-- Horizontal blocks (2x1) -->
+  <rect x="75" y="100" width="50" height="20" fill="#fbbf24" stroke="#d97706" stroke-width="2" rx="3"/>
+  <!-- Small blocks (1x1) -->
+  <rect x="50" y="95" width="20" height="20" fill="#10b981" stroke="#059669" stroke-width="2" rx="3"/>
+  <rect x="130" y="95" width="20" height="20" fill="#10b981" stroke="#059669" stroke-width="2" rx="3"/>
+  <rect x="75" y="125" width="20" height="20" fill="#10b981" stroke="#059669" stroke-width="2" rx="3"/>
+  <rect x="105" y="125" width="20" height="20" fill="#10b981" stroke="#059669" stroke-width="2" rx="3"/>
+  <!-- Empty space -->
+  <rect x="50" y="120" width="20" height="45" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1" rx="2" stroke-dasharray="3,3"/>
+  <!-- Exit arrow -->
+  <path d="M 60 155 L 60 175 L 50 165 M 60 175 L 70 165" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+</svg>

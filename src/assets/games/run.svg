@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Track -->
+  <rect x="0" y="120" width="200" height="80" fill="#475569"/>
+  <rect x="0" y="120" width="200" height="10" fill="#fbbf24"/>
+  <!-- Track lines -->
+  <rect x="10" y="135" width="30" height="5" fill="#fff" opacity="0.8"/>
+  <rect x="60" y="135" width="30" height="5" fill="#fff" opacity="0.8"/>
+  <rect x="110" y="135" width="30" height="5" fill="#fff" opacity="0.8"/>
+  <rect x="160" y="135" width="30" height="5" fill="#fff" opacity="0.8"/>
+  <!-- Buildings (background) -->
+  <rect x="20" y="40" width="40" height="80" fill="#1e293b" opacity="0.6"/>
+  <rect x="80" y="60" width="50" height="60" fill="#1e293b" opacity="0.6"/>
+  <rect x="150" y="50" width="35" height="70" fill="#1e293b" opacity="0.6"/>
+  <!-- Running character -->
+  <g transform="translate(90, 80)">
+    <!-- Head -->
+    <circle cx="10" cy="0" r="10" fill="#fbbf24"/>
+    <!-- Body -->
+    <rect x="5" y="10" width="10" height="20" fill="#3b82f6" rx="2"/>
+    <!-- Running legs (dynamic) -->
+    <rect x="6" y="30" width="5" height="18" fill="#1e293b" rx="2" transform="rotate(20 8 30)"/>
+    <rect x="12" y="30" width="5" height="18" fill="#1e293b" rx="2" transform="rotate(-30 14 30)"/>
+    <!-- Arms -->
+    <rect x="0" y="12" width="5" height="15" fill="#fbbf24" rx="2" transform="rotate(-40 2 12)"/>
+    <rect x="15" y="12" width="5" height="15" fill="#fbbf24" rx="2" transform="rotate(40 18 12)"/>
+  </g>
+  <!-- Obstacles -->
+  <rect x="150" y="105" width="15" height="15" fill="#dc2626" rx="2"/>
+  <polygon points="30,115 40,115 35,100" fill="#fbbf24"/>
+  <!-- Speed lines -->
+  <line x1="10" y1="90" x2="40" y2="90" stroke="#3b82f6" stroke-width="2" opacity="0.5"/>
+  <line x1="15" y1="100" x2="50" y2="100" stroke="#3b82f6" stroke-width="2" opacity="0.5"/>
+  <line x1="5" y1="110" x2="45" y2="110" stroke="#3b82f6" stroke-width="2" opacity="0.5"/>
+  <!-- Xbox camera indicator -->
+  <circle cx="180" cy="20" r="12" fill="#10b981" stroke="#059669" stroke-width="2"/>
+  <rect x="174" y="15" width="12" height="10" fill="#1e293b" rx="2"/>
+</svg>

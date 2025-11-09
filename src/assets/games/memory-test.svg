@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Control panel -->
+  <rect x="30" y="40" width="140" height="120" fill="#334155" stroke="#1e293b" stroke-width="4" rx="8"/>
+  <!-- LED lights in pattern -->
+  <circle cx="70" cy="80" r="15" fill="#10b981" opacity="0.9" filter="url(#glow)"/>
+  <circle cx="130" cy="80" r="15" fill="#6b7280" opacity="0.3"/>
+  <circle cx="70" cy="120" r="15" fill="#6b7280" opacity="0.3"/>
+  <circle cx="130" cy="120" r="15" fill="#10b981" opacity="0.9" filter="url(#glow)"/>
+  <!-- Buttons -->
+  <rect x="55" y="145" width="25" height="10" fill="#dc2626" rx="2"/>
+  <rect x="87.5" y="145" width="25" height="10" fill="#fbbf24" rx="2"/>
+  <rect x="120" y="145" width="25" height="10" fill="#3b82f6" rx="2"/>
+  <!-- Brain icon -->
+  <g transform="translate(85, 15)">
+    <path d="M 10 5 Q 5 5, 5 10 Q 5 15, 10 15 Q 10 20, 15 20 Q 20 20, 20 15 Q 25 15, 25 10 Q 25 5, 20 5 Q 15 0, 10 5 Z" 
+          fill="#ec4899" stroke="#be185d" stroke-width="1.5"/>
+  </g>
+  <!-- Glow effect -->
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
