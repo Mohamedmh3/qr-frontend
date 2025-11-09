@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Navigation, PageHeader, Button, Input } from '@shared/components';
 import { useAuthStore } from '@store/authStore';
-import { teamService } from '@services/team.service';
+import { useCreateTeam } from '@services/queries/useTeams';
 import toast from 'react-hot-toast';
 import './CreateTeamPage.scss';
 
@@ -10,7 +10,7 @@ const CreateTeamPage: React.FC = () => {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const [teamName, setTeamName] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const createTeamMutation = useCreateTeam();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,20 +20,11 @@ const CreateTeamPage: React.FC = () => {
       return;
     }
 
-    setIsSubmitting(true);
-    
-    try {
-      await teamService.createTeam(teamName.trim());
-      toast.success(`Team "${teamName}" created successfully!`);
-      navigate('/teams');
-    } catch (error: unknown) {
-      const message = error && typeof error === 'object' && 'response' in error
-        ? (error as { response?: { data?: { message?: string } } }).response?.data?.message
-        : undefined;
-      toast.error(message || 'Failed to create team');
-    } finally {
-      setIsSubmitting(false);
-    }
+    createTeamMutation.mutate(teamName.trim(), {
+      onSuccess: () => {
+        navigate('/teams');
+      },
+    });
   };
 
   return (
@@ -66,7 +57,7 @@ const CreateTeamPage: React.FC = () => {
                   onChange={(e) => setTeamName(e.target.value)}
                   placeholder="Enter your awesome team name..."
                   maxLength={50}
-                  disabled={isSubmitting}
+                  disabled={createTeamMutation.isPending}
                 />
                 <span className="char-count">{teamName.length}/50</span>
               </div>
@@ -85,7 +76,7 @@ const CreateTeamPage: React.FC = () => {
                   type="button"
                   variant="secondary"
                   onClick={() => navigate('/teams')}
-                  disabled={isSubmitting}
+                  disabled={createTeamMutation.isPending}
                 >
                   Cancel
                 </Button>
@@ -93,10 +84,10 @@ const CreateTeamPage: React.FC = () => {
                 <Button
                   type="submit"
                   variant="primary"
-                  disabled={isSubmitting || !teamName.trim()}
-                  loading={isSubmitting}
+                  disabled={createTeamMutation.isPending || !teamName.trim()}
+                  loading={createTeamMutation.isPending}
                 >
-                  {isSubmitting ? 'Creating...' : 'Create Team'}
+                  {createTeamMutation.isPending ? 'Creating...' : 'Create Team'}
                 </Button>
               </div>
             </form>
