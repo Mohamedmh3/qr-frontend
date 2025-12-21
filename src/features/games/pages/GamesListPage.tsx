@@ -93,11 +93,11 @@ const GamesListPage: React.FC = () => {
       <div className="games-page">
         <Navigation />
         <div className="container">
-          <PageHeader
-            title="Available Games"
-            subtitle="Choose your challenges"
-            icon="🎮"
-          />
+        <PageHeader
+          title="Available Games and Projects"
+          subtitle="Choose your challenges"
+          icon="🎮"
+        />
           <EmptyState
             icon="❌"
             title="Error Loading Games"
@@ -114,7 +114,7 @@ const GamesListPage: React.FC = () => {
       
       <div className="container">
         <PageHeader
-          title="Available Games"
+          title="Available Games and Projects"
           subtitle="Choose your challenges and prove your skills"
           icon="🎮"
         />
