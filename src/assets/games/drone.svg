@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Sky background -->
+  <rect x="0" y="0" width="200" height="200" fill="#87ceeb"/>
+  <rect x="0" y="150" width="200" height="50" fill="#90ee90"/>
+  
+  <!-- Clouds -->
+  <circle cx="30" cy="40" r="15" fill="#ffffff" opacity="0.8"/>
+  <circle cx="45" cy="40" r="18" fill="#ffffff" opacity="0.8"/>
+  <circle cx="60" cy="40" r="15" fill="#ffffff" opacity="0.8"/>
+  
+  <circle cx="150" cy="60" r="12" fill="#ffffff" opacity="0.8"/>
+  <circle cx="165" cy="60" r="15" fill="#ffffff" opacity="0.8"/>
+  <circle cx="180" cy="60" r="12" fill="#ffffff" opacity="0.8"/>
+  
+  <!-- Drone body -->
+  <g transform="translate(75, 80)">
+    <!-- Main body -->
+    <ellipse cx="25" cy="20" rx="25" ry="15" fill="#2c3e50"/>
+    <ellipse cx="25" cy="20" rx="20" ry="12" fill="#34495e"/>
+    
+    <!-- Camera/gimbal -->
+    <circle cx="25" cy="20" r="8" fill="#1a1a1a"/>
+    <circle cx="25" cy="20" r="5" fill="#3498db"/>
+    
+    <!-- Propeller arms -->
+    <line x1="25" y1="20" x2="5" y2="5" stroke="#34495e" stroke-width="4" stroke-linecap="round"/>
+    <line x1="25" y1="20" x2="45" y2="5" stroke="#34495e" stroke-width="4" stroke-linecap="round"/>
+    <line x1="25" y1="20" x2="5" y2="35" stroke="#34495e" stroke-width="4" stroke-linecap="round"/>
+    <line x1="25" y1="20" x2="45" y2="35" stroke="#34495e" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Propellers -->
+    <circle cx="5" cy="5" r="8" fill="#ecf0f1" opacity="0.7"/>
+    <circle cx="45" cy="5" r="8" fill="#ecf0f1" opacity="0.7"/>
+    <circle cx="5" cy="35" r="8" fill="#ecf0f1" opacity="0.7"/>
+    <circle cx="45" cy="35" r="8" fill="#ecf0f1" opacity="0.7"/>
+    
+    <!-- Propeller blades -->
+    <ellipse cx="5" cy="5" rx="8" ry="3" fill="#bdc3c7" opacity="0.5" transform="rotate(0 5 5)"/>
+    <ellipse cx="5" cy="5" rx="8" ry="3" fill="#bdc3c7" opacity="0.5" transform="rotate(90 5 5)"/>
+    <ellipse cx="45" cy="5" rx="8" ry="3" fill="#bdc3c7" opacity="0.5" transform="rotate(0 45 5)"/>
+    <ellipse cx="45" cy="5" rx="8" ry="3" fill="#bdc3c7" opacity="0.5" transform="rotate(90 45 5)"/>
+    <ellipse cx="5" cy="35" rx="8" ry="3" fill="#bdc3c7" opacity="0.5" transform="rotate(0 5 35)"/>
+    <ellipse cx="5" cy="35" rx="8" ry="3" fill="#bdc3c7" opacity="0.5" transform="rotate(90 5 35)"/>
+    <ellipse cx="45" cy="35" rx="8" ry="3" fill="#bdc3c7" opacity="0.5" transform="rotate(0 45 35)"/>
+    <ellipse cx="45" cy="35" rx="8" ry="3" fill="#bdc3c7" opacity="0.5" transform="rotate(90 45 35)"/>
+    
+    <!-- LED indicators -->
+    <circle cx="15" cy="15" r="2" fill="#2ecc71"/>
+    <circle cx="35" cy="15" r="2" fill="#e74c3c"/>
+    <circle cx="15" cy="25" r="2" fill="#3498db"/>
+    <circle cx="35" cy="25" r="2" fill="#f39c12"/>
+  </g>
+  
+  <!-- Hand gesture indicator -->
+  <circle cx="170" cy="30" r="15" fill="#3b82f6" opacity="0.7"/>
+  <circle cx="170" cy="30" r="8" fill="#1e3a8a"/>
+  <!-- Hand icon -->
+  <path d="M 165 25 L 165 35 L 160 35 L 160 30 L 155 30 L 155 25 L 165 25 Z" fill="#ffffff" opacity="0.9"/>
+</svg>
+

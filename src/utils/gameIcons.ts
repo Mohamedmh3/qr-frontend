@@ -3,7 +3,7 @@ import fourWins from '@assets/games/four-wins.svg';
 import ticTacToe from '@assets/games/tic-tac-toe.svg';
 import rockPaperScissors from '@assets/games/rock-paper-scissors.svg';
 import pathPuzzle from '@assets/games/path-puzzle.svg';
-import car from '@assets/games/car.svg';
+import drone from '@assets/games/drone.svg';
 import cncMaze from '@assets/games/cnc-maze.svg';
 import mysteryBox from '@assets/games/mystery-box.svg';
 import memoryTest from '@assets/games/memory-test.svg';
@@ -17,7 +17,7 @@ export const gameIcons: Record<string, string> = {
   'GAME-0002': ticTacToe,
   'GAME-0003': rockPaperScissors,
   'GAME-0004': pathPuzzle,
-  'GAME-0005': car,
+  'GAME-0005': drone,
   'GAME-0006': cncMaze,
   'GAME-0007': mysteryBox,
   'GAME-0008': memoryTest,
@@ -44,7 +44,7 @@ export const gameIconNames = {
   'GAME-0002': 'Tic Tac Toe',
   'GAME-0003': 'Rock Paper Scissors',
   'GAME-0004': 'Path Puzzle',
-  'GAME-0005': 'Car',
+  'GAME-0005': 'Drone',
   'GAME-0006': 'CNC Maze',
   'GAME-0007': 'Mystery Puzzle Box',
   'GAME-0008': 'Memory Test',
