@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Home, Gamepad2, Users, PlusSquare, User, Settings, LogOut, Menu, X, QrCode, LogIn, UserPlus } from 'lucide-react';
 import { useAuthStore } from '@store/authStore';
 import { useLogout } from '@services/queries/useAuth';
-import logo from '@assets/logo.png';
 import './Navigation.scss';
 
 interface NavItem {
@@ -57,8 +56,8 @@ const Navigation: React.FC = () => {
           <div className="minecraft-nav__content">
             {/* Logo */}
             <div className="minecraft-nav__logo" onClick={() => navigate('/')}>
-              <img src={logo} alt="Microbots" className="minecraft-nav__logo-img" />
-              <span className="minecraft-nav__logo-text pixel-text">Microbots</span>
+              <img src="/sanad_logo.png" alt="Sanad Youth" className="minecraft-nav__logo-img" />
+              <span className="minecraft-nav__logo-text pixel-text">Sanad</span>
             </div>
 
             {/* Desktop Navigation */}
@@ -204,7 +203,7 @@ const Navigation: React.FC = () => {
 
             {/* Logo */}
             <div className="mobile-menu__logo">
-              <img src={logo} alt="Microbots" />
+              <img src="/sanad_logo.png" alt="Sanad Youth" />
             </div>
 
             {/* Navigation Links */}

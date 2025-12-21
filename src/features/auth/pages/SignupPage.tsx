@@ -5,7 +5,6 @@ import { Input, Button, Navigation } from '@shared/components';
 import { signupSchema } from '@shared/utils/validation';
 import { useRegister } from '@services/queries/useAuth';
 import type { RegisterCredentials } from '@shared/types';
-import logo from '@assets/logo.png';
 import './AuthPages.scss';
 
 const SignupPage: React.FC = () => {
@@ -37,7 +36,7 @@ const SignupPage: React.FC = () => {
           {/* Logo Section */}
           <div className="auth-logo-section">
             <div className="logo-wrapper">
-              <img src={logo} alt="Microbots Logo" className="auth-logo" />
+              <img src="/sanad_logo.png" alt="Sanad Youth Logo" className="auth-logo" />
               <div className="logo-glow"></div>
             </div>
           </div>

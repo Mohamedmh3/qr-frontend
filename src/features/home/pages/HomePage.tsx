@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { Gamepad2, Users, PlusSquare } from 'lucide-react';
 import { Navigation, Button } from '@shared/components';
 import { useAuthStore } from '@store/authStore';
-import logo from '@assets/sanad_logo.png';
 import './HomePage.scss';
 
 const HomePage: React.FC = () => {
@@ -34,8 +33,8 @@ const HomePage: React.FC = () => {
           {/* Animated Logo */}
           <div className="hero-logo-container">
             <img 
-              src={logo} 
-              alt="Microbots Logo" 
+              src="/sanad_logo.png" 
+              alt="Sanad Youth Logo" 
               className="hero-logo"
             />
             <div className="logo-glow"></div>

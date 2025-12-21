@@ -4,7 +4,6 @@ import { LogOut } from 'lucide-react';
 import { Button } from '@shared/components';
 import { useAuthStore } from '@store/authStore';
 import { useLogout } from '@services/queries/useAuth';
-import logo from '@assets/logo.png';
 import './Header.scss';
 
 const Header: React.FC = () => {
@@ -21,7 +20,7 @@ const Header: React.FC = () => {
       <div className="container">
         <div className="mc-header__content">
           <div className="mc-header__logo" onClick={() => navigate('/')}>
-            <img src={logo} alt="Microbots" className="mc-header__logo-img" />
+            <img src="/sanad_logo.png" alt="Sanad Youth" className="mc-header__logo-img" />
             <span className="mc-header__logo-text">Microbots</span>
           </div>
 
