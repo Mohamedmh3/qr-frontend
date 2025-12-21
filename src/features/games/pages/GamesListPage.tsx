@@ -131,7 +131,9 @@ const GamesListPage: React.FC = () => {
               <div className="stats-card">
                 <span className="stats-icon">🎯</span>
                 <div className="stats-content">
-                  <span className="stats-value">{games.length}</span>
+                  <span className="stats-value">
+                    {games.filter(g => !isStaticGame(g.game_id)).length}
+                  </span>
                   <span className="stats-label">Total Games</span>
                 </div>
               </div>
@@ -140,9 +142,19 @@ const GamesListPage: React.FC = () => {
                 <span className="stats-icon">✅</span>
                 <div className="stats-content">
                   <span className="stats-value">
-                    {games.filter(g => g.is_active).length}
+                    {games.filter(g => g.is_active && !isStaticGame(g.game_id)).length}
                   </span>
                   <span className="stats-label">Active Games</span>
+                </div>
+              </div>
+              
+              <div className="stats-card">
+                <span className="stats-icon">📁</span>
+                <div className="stats-content">
+                  <span className="stats-value">
+                    {games.filter(g => isStaticGame(g.game_id)).length}
+                  </span>
+                  <span className="stats-label">Total Projects</span>
                 </div>
               </div>
               
