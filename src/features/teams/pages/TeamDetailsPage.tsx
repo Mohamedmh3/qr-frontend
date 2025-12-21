@@ -5,6 +5,7 @@ import { Navigation, PageHeader, Button, Badge, MinecraftLoader, EmptyState } fr
 import { useTeam } from '@services/queries/useTeams';
 import { useGames } from '@services/queries/useGames';
 import { checkTeamCompletion, isResultPassing } from '@shared/utils/teamCompletion';
+import { isStaticGame } from '@utils/gameIcons';
 import './TeamDetailsPage.scss';
 
 const TeamDetailsPage: React.FC = () => {
@@ -204,6 +205,7 @@ const TeamDetailsPage: React.FC = () => {
           ) : (
             <div className="games-grid responsive-grid grid-3">
               {games.map((game) => {
+                const isStatic = isStaticGame(game.game_id);
                 const result = resultsMap.get(game.game_id);
                 const hasPlayed = !!result;
                 const passed = result
@@ -217,22 +219,40 @@ const TeamDetailsPage: React.FC = () => {
                   <div
                     key={game.game_id}
                     className={`game-result-card ${
-                      hasPlayed
-                        ? passed
-                          ? 'passed'
-                          : 'failed'
-                        : 'pending'
+                      isStatic
+                        ? 'static'
+                        : hasPlayed
+                          ? passed
+                            ? 'passed'
+                            : 'failed'
+                          : 'pending'
                     }`}
                   >
                     {/* Game Header */}
                     <div className="game-result-header">
                       <div className="game-icon">
-                        {hasPlayed ? (passed ? '✅' : '❌') : '⏳'}
+                        {isStatic ? '📁' : hasPlayed ? (passed ? '✅' : '❌') : '⏳'}
                       </div>
                       <h3 className="game-name pixel-text">{game.game_name}</h3>
                       <Badge
-                        variant={hasPlayed ? (passed ? 'success' : 'error') : 'warning'}
-                        text={hasPlayed ? (passed ? 'Passed' : 'Failed') : 'Pending'}
+                        variant={
+                          isStatic
+                            ? 'info'
+                            : hasPlayed
+                              ? passed
+                                ? 'success'
+                                : 'error'
+                              : 'warning'
+                        }
+                        text={
+                          isStatic
+                            ? 'Project'
+                            : hasPlayed
+                              ? passed
+                                ? 'Passed'
+                                : 'Failed'
+                              : 'Pending'
+                        }
                       />
                     </div>
 
@@ -241,48 +261,58 @@ const TeamDetailsPage: React.FC = () => {
                       <p className="game-description">{game.game_description}</p>
                     )}
 
-                    {/* Game Stats */}
-                    <div className="game-stats">
-                      <div className="stat-item">
-                        <span className="stat-label">Max Points</span>
-                        <span className="stat-value">{game.max_points}</span>
+                    {/* Static Game Info */}
+                    {isStatic ? (
+                      <div className="static-game-message">
+                        <div className="info-icon">📁</div>
+                        <p>This is a project, not a game. No score submission required.</p>
                       </div>
-                      <div className="stat-item">
-                        <span className="stat-label">Pass Required</span>
-                        <span className="stat-value">{Math.ceil(game.max_points / 2)}</span>
-                      </div>
-                    </div>
-
-                    {/* Result Info */}
-                    {hasPlayed && result ? (
-                      <>
-                        <div className="score-display">
-                          <span className="score-label">Your Score</span>
-                          <span className="score-value pixel-text">
-                            {result.points_scored} / {game.max_points}
-                          </span>
-                        </div>
-
-                        <div className="progress-bar-wrapper">
-                          <div className="progress-bar">
-                            <div
-                              className={`progress-fill ${passed ? 'success' : 'error'}`}
-                              style={{ width: `${scorePercentage}%` }}
-                            />
-                          </div>
-                          <span className="progress-percentage">{scorePercentage}%</span>
-                        </div>
-
-                        <div className="played-date">
-                          <Clock size={14} />
-                          <span>{new Date(result.played_at).toLocaleString()}</span>
-                        </div>
-                      </>
                     ) : (
-                      <div className="pending-message">
-                        <XCircle size={20} />
-                        <p>Not yet completed</p>
-                      </div>
+                      <>
+                        {/* Game Stats */}
+                        <div className="game-stats">
+                          <div className="stat-item">
+                            <span className="stat-label">Max Points</span>
+                            <span className="stat-value">{game.max_points}</span>
+                          </div>
+                          <div className="stat-item">
+                            <span className="stat-label">Pass Required</span>
+                            <span className="stat-value">{Math.ceil(game.max_points / 2)}</span>
+                          </div>
+                        </div>
+
+                        {/* Result Info */}
+                        {hasPlayed && result ? (
+                          <>
+                            <div className="score-display">
+                              <span className="score-label">Your Score</span>
+                              <span className="score-value pixel-text">
+                                {result.points_scored} / {game.max_points}
+                              </span>
+                            </div>
+
+                            <div className="progress-bar-wrapper">
+                              <div className="progress-bar">
+                                <div
+                                  className={`progress-fill ${passed ? 'success' : 'error'}`}
+                                  style={{ width: `${scorePercentage}%` }}
+                                />
+                              </div>
+                              <span className="progress-percentage">{scorePercentage}%</span>
+                            </div>
+
+                            <div className="played-date">
+                              <Clock size={14} />
+                              <span>{new Date(result.played_at).toLocaleString()}</span>
+                            </div>
+                          </>
+                        ) : (
+                          <div className="pending-message">
+                            <XCircle size={20} />
+                            <p>Not yet completed</p>
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
                 );

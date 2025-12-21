@@ -183,6 +183,39 @@
       }
     }
   }
+  
+  &--static {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    border-color: #718096;
+    
+    &::before {
+      background: linear-gradient(90deg, 
+        #4299e1 0%, 
+        #63b3ed 50%, 
+        #90cdf4 100%
+      );
+    }
+  }
+  
+  &__static-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 2px solid #718096;
+    
+    .static-badge {
+      font-size: 2rem;
+    }
+    
+    .static-message {
+      font-size: 0.875rem;
+      color: #cbd5e0;
+      text-align: center;
+      font-style: italic;
+    }
+  }
 }
 
 // Responsive adjustments

@@ -1,4 +1,5 @@
 import type { Game, Result } from '@shared/types';
+import { isStaticGame } from '@utils/gameIcons';
 
 interface CompletionStatus {
   isComplete: boolean;
@@ -17,26 +18,34 @@ export const checkTeamCompletion = (
   teamResults: Result[],
   allGames: Game[]
 ): CompletionStatus => {
-  const totalGames = allGames.length;
+  // Filter out static games from completion calculation
+  const scoreableGames = allGames.filter((game) => !isStaticGame(game.game_id));
+  const totalGames = scoreableGames.length;
   const playedGameIds = new Set(teamResults.map((r) => r.game));
   const completedGames = teamResults.length;
 
-  // Check if all games are played
-  const isComplete = allGames.every((game) => playedGameIds.has(game.game_id));
+  // Check if all scoreable games are played
+  const isComplete = scoreableGames.every((game) => playedGameIds.has(game.game_id));
 
   // Check if each game has at least 50% score
   const passedGames = teamResults.filter((result) => {
     const game = allGames.find((g) => g.game_id === result.game);
-    if (!game) return false;
+    if (!game || isStaticGame(game.game_id)) return false;
     const passingScore = game.max_points / 2;
     return result.points_scored >= passingScore;
   }).length;
 
   const hasPassed = isComplete && passedGames === totalGames;
 
-  // Calculate total points
+  // Calculate total points (excluding static games)
   const totalPoints = teamResults.reduce(
-    (sum, result) => sum + result.points_scored,
+    (sum, result) => {
+      const game = allGames.find((g) => g.game_id === result.game);
+      if (game && !isStaticGame(game.game_id)) {
+        return sum + result.points_scored;
+      }
+      return sum;
+    },
     0
   );
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigation, PageHeader, EmptyState, MinecraftLoader, Badge } from '@shared/components';
 import { useGames } from '@services/queries/useGames';
-import { getGameIcon } from '@utils/gameIcons';
+import { getGameIcon, isStaticGame } from '@utils/gameIcons';
 import type { Game } from '@shared/types';
 import './GamesListPage.scss';
 
@@ -11,48 +11,65 @@ interface GameCardProps {
 }
 
 const GameCard: React.FC<GameCardProps> = ({ game }) => {
+  if (!game || !game.game_id) {
+    return null;
+  }
+
   const passingScore = Math.ceil(game.max_points / 2);
+  const isStatic = isStaticGame(game.game_id);
+  const gameIcon = getGameIcon(game.game_id);
   
   return (
-    <div className="game-card">
+    <div className={`game-card ${isStatic ? 'game-card--static' : ''}`}>
       {/* Status Badge */}
       <Badge
-        variant={game.is_active ? 'success' : 'error'}
-        text={game.is_active ? 'Active' : 'Inactive'}
-        icon={game.is_active ? '✅' : '🚫'}
+        variant={isStatic ? 'info' : game.is_active ? 'success' : 'error'}
+        text={isStatic ? 'Project' : game.is_active ? 'Active' : 'Inactive'}
+        icon={isStatic ? '📁' : game.is_active ? '✅' : '🚫'}
         className="game-card__status"
       />
       
       {/* Game Icon */}
       <div className="game-card__icon">
-        <img src={getGameIcon(game.game_id)} alt={game.game_name} />
+        <img src={gameIcon} alt={game.game_name || 'Game'} onError={(e) => {
+          // Fallback if icon fails to load
+          const target = e.target as HTMLImageElement;
+          target.style.display = 'none';
+        }} />
       </div>
       
       {/* Game Name */}
-      <h3 className="game-card__name pixel-text">{game.game_name}</h3>
+      <h3 className="game-card__name pixel-text">{game.game_name || 'Unknown Game'}</h3>
       
       {/* Game Description */}
       {game.game_description && (
         <p className="game-card__description">{game.game_description}</p>
       )}
       
-      {/* Game Stats */}
-      <div className="game-card__stats">
-        <div className="stat">
-          <span className="stat-label">Max Points</span>
-          <span className="stat-value">{game.max_points}</span>
+      {/* Game Stats - Only show for non-static games */}
+      {!isStatic ? (
+        <div className="game-card__stats">
+          <div className="stat">
+            <span className="stat-label">Max Points</span>
+            <span className="stat-value">{game.max_points}</span>
+          </div>
+          
+          <div className="stat">
+            <span className="stat-label">Pass Score</span>
+            <span className="stat-value">{passingScore}</span>
+          </div>
+          
+          <div className="stat">
+            <span className="stat-label">Total Plays</span>
+            <span className="stat-value">{game.total_plays || 0}</span>
+          </div>
         </div>
-        
-        <div className="stat">
-          <span className="stat-label">Pass Score</span>
-          <span className="stat-value">{passingScore}</span>
+      ) : (
+        <div className="game-card__static-info">
+          <div className="static-badge">📁</div>
+          <p className="static-message">This is a project, not a game. No score submission required.</p>
         </div>
-        
-        <div className="stat">
-          <span className="stat-label">Total Plays</span>
-          <span className="stat-value">{game.total_plays || 0}</span>
-        </div>
-      </div>
+      )}
     </div>
   );
 };
