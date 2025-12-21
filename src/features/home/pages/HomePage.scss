@@ -50,17 +50,62 @@
   margin-bottom: 2rem;
   
   .hero-logo {
-    width: 200px;
+    width: 250px;
     height: auto;
-    filter: drop-shadow(0 0 30px rgba(255, 140, 0, 0.6));
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8)) 
+            drop-shadow(0 0 40px rgba(255, 255, 255, 0.6)) 
+            drop-shadow(0 0 60px rgba(135, 206, 250, 0.5)) 
+            drop-shadow(0 0 80px rgba(70, 130, 180, 0.4))
+            drop-shadow(0 0 100px rgba(25, 25, 112, 0.3));
     animation: float 3s ease-in-out infinite;
+    // Ensure logo colors remain unchanged during animation
+    will-change: transform;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 3;
   }
   
   .logo-glow {
     position: absolute;
-    inset: -20px;
-    background: radial-gradient(circle, rgba(255, 140, 0, 0.3) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
     animation: pulse 2s ease-in-out infinite;
+    background: 
+      radial-gradient(ellipse at center, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 15%, rgba(200, 230, 255, 0.5) 30%, rgba(135, 206, 250, 0.4) 45%, rgba(70, 130, 180, 0.3) 60%, rgba(25, 25, 112, 0.2) 75%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+    filter: blur(1px);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.6) 0%, rgba(135, 206, 250, 0.4) 40%, transparent 70%);
+      z-index: -1;
+      animation: pulse 3s ease-in-out infinite;
+      animation-delay: 0.5s;
+    }
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(ellipse at center, rgba(70, 130, 180, 0.3) 0%, rgba(25, 25, 112, 0.2) 50%, transparent 100%);
+      z-index: -2;
+      animation: pulse 4s ease-in-out infinite;
+      animation-delay: 1s;
+    }
   }
 }
 
@@ -393,7 +438,7 @@
   }
   
   .hero-logo-container .hero-logo {
-    width: 150px;
+    width: 180px;
   }
   
   .hero-cta {

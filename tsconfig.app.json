@@ -27,7 +27,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "@features/*": ["./src/features/*"],
-      "@shared/*": ["./src/shared/*"],
+      "@shared/*": ["./src/assets/shared/*"],
       "@store/*": ["./src/store/*"],
       "@services/*": ["./src/services/*"],
       "@styles/*": ["./src/styles/*"],

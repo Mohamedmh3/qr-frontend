@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Gamepad2, Users, PlusSquare } from 'lucide-react';
 import { Navigation, Button } from '@shared/components';
 import { useAuthStore } from '@store/authStore';
-import logo from '@assets/logo.png';
+import logo from '@assets/sanad_logo.png';
 import './HomePage.scss';
 
 const HomePage: React.FC = () => {
@@ -44,8 +44,7 @@ const HomePage: React.FC = () => {
           {/* Title */}
           <h1 className="hero-title pixel-text">
             <span className="title-icon">⛏️</span>
-            MICROBOTS 2025
-            <span className="title-icon">⛏️</span>
+            Sanad Youth
           </h1>
           
           {/* Subtitle */}

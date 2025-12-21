@@ -9,3 +9,4 @@ export { default as PageHeader } from './PageHeader/PageHeader';
 export { default as EmptyState } from './EmptyState/EmptyState';
 export { default as Badge } from './Badge/Badge';
 export { default as MinecraftLoader } from './MinecraftLoader/MinecraftLoader';
+export { default as ProtectedRoute } from './ProtectedRoute/ProtectedRoute';
