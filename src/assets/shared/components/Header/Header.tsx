@@ -20,7 +20,7 @@ const Header: React.FC = () => {
       <div className="container">
         <div className="mc-header__content">
           <div className="mc-header__logo" onClick={() => navigate('/')}>
-            <img src="/sanad_logo.png" alt="Sanad Youth" className="mc-header__logo-img" />
+            <img src="/logo.png" className="mc-header__logo-img" />
             <span className="mc-header__logo-text">Microbots</span>
           </div>
 

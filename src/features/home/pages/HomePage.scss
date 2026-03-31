@@ -52,11 +52,11 @@
   .hero-logo {
     width: 250px;
     height: auto;
-    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8)) 
-            drop-shadow(0 0 40px rgba(255, 255, 255, 0.6)) 
-            drop-shadow(0 0 60px rgba(135, 206, 250, 0.5)) 
-            drop-shadow(0 0 80px rgba(70, 130, 180, 0.4))
-            drop-shadow(0 0 100px rgba(25, 25, 112, 0.3));
+    // filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8)) 
+    //         drop-shadow(0 0 40px rgba(255, 255, 255, 0.6)) 
+    //         drop-shadow(0 0 60px rgba(135, 206, 250, 0.5)) 
+    //         drop-shadow(0 0 80px rgba(70, 130, 180, 0.4))
+    //         drop-shadow(0 0 100px rgba(25, 25, 112, 0.3));
     animation: float 3s ease-in-out infinite;
     // Ensure logo colors remain unchanged during animation
     will-change: transform;
@@ -70,11 +70,11 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 400px;
-    height: 400px;
+    width: 250px;
+    height: 250px;
     animation: pulse 2s ease-in-out infinite;
     background: 
-      radial-gradient(ellipse at center, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 15%, rgba(200, 230, 255, 0.5) 30%, rgba(135, 206, 250, 0.4) 45%, rgba(70, 130, 180, 0.3) 60%, rgba(25, 25, 112, 0.2) 75%, transparent 100%);
+      radial-gradient(ellipse at center, rgba(255, 255, 255, 0.538) 0%, rgba(255, 255, 255, 0.527) 15%, rgba(200, 230, 255, 0.5) 30%, rgba(135, 206, 250, 0.4) 45%, rgba(70, 130, 180, 0.3) 60%, rgba(25, 25, 112, 0.2) 75%, transparent 100%);
     z-index: 1;
     pointer-events: none;
     filter: blur(1px);

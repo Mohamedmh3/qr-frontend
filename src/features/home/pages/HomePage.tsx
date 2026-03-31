@@ -33,8 +33,8 @@ const HomePage: React.FC = () => {
           {/* Animated Logo */}
           <div className="hero-logo-container">
             <img 
-              src="/sanad_logo.png" 
-              alt="Sanad Youth Logo" 
+              src="/logo.png" 
+              alt="Hamak AI and Robotics Club Logo" 
               className="hero-logo"
             />
             <div className="logo-glow"></div>
@@ -43,7 +43,7 @@ const HomePage: React.FC = () => {
           {/* Title */}
           <h1 className="hero-title pixel-text">
             <span className="title-icon">⛏️</span>
-            Sanad Youth
+            Hamak AI and Robotics Club
           </h1>
           
           {/* Subtitle */}

@@ -56,8 +56,7 @@ const Navigation: React.FC = () => {
           <div className="minecraft-nav__content">
             {/* Logo */}
             <div className="minecraft-nav__logo" onClick={() => navigate('/')}>
-              <img src="/sanad_logo.png" alt="Sanad Youth" className="minecraft-nav__logo-img" />
-              <span className="minecraft-nav__logo-text pixel-text" data-text="Sanad">Sanad</span>
+              <img src="/logo.png" className="minecraft-nav__logo-img" />
             </div>
 
             {/* Desktop Navigation */}
@@ -203,7 +202,7 @@ const Navigation: React.FC = () => {
 
             {/* Logo */}
             <div className="mobile-menu__logo">
-              <img src="/sanad_logo.png" alt="Sanad Youth" />
+              <img src="/logo.png" />
             </div>
 
             {/* Navigation Links */}

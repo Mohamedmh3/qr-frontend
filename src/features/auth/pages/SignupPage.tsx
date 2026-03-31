@@ -36,7 +36,7 @@ const SignupPage: React.FC = () => {
           {/* Logo Section */}
           <div className="auth-logo-section">
             <div className="logo-wrapper">
-              <img src="/sanad_logo.png" alt="Sanad Youth Logo" className="auth-logo" />
+              <img src="/logo.png" alt="Hamak AI and Robotics Club Logo" className="auth-logo" />
               <div className="logo-glow"></div>
             </div>
           </div>
